@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0d1117">
 
-    <meta name="description" content="Get in touch with Sam3360. Reach out for questions, projects, collaborations, or technical discussions.">
+    <meta name="description" content="Get in touch with Sam3360 for questions, projects, collaborations and technical discussions.">
     <meta property="og:title" content="Contact Me | Sam3360">
     <meta property="og:description" content="Have a question, an idea, or a project in mind? Let's connect.">
     <meta property="og:type" content="website">
@@ -22,30 +22,35 @@
 
         body {
             min-height: 100vh;
+            padding: 100px 24px 40px;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
             background: #0d1117;
             color: #e6edf3;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-            padding: 24px;
         }
 
-        .container {
-            width: 100%;
-            max-width: 480px;
-            text-align: center;
+        /* Top navigation */
+        .top-bar {
+            position: absolute;
+            top: 24px;
+            left: 24px;
+            right: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            max-width: 1100px;
+            margin: auto;
         }
 
-        /* Back to Portfolio */
         .back-link {
-            position: fixed;
-            top: 20px;
-            left: 20px;
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 10px 16px;
+            padding: 10px 15px;
             background: #161b22;
             border: 1px solid #30363d;
             border-radius: 8px;
@@ -53,8 +58,8 @@
             text-decoration: none;
             font-size: 14px;
             font-weight: 600;
-            transition: border-color 0.2s, background 0.2s, color 0.2s;
-            z-index: 1000;
+            white-space: nowrap;
+            transition: 0.2s ease;
         }
 
         .back-link:hover {
@@ -63,170 +68,236 @@
             color: #58a6ff;
         }
 
-        .back-link:focus-visible,
-        .contact-link:focus-visible,
-        .notice-close:focus-visible {
-            outline: 2px solid #58a6ff;
-            outline-offset: 4px;
-        }
-
-        /* Discontinued Chat Notice */
+        /* Notice */
         .notice {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            max-width: 280px;
-            padding: 12px 38px 12px 16px;
-            background: #3d3215;
-            border: 1px solid #8b741f;
+            position: relative;
+            max-width: 320px;
+            padding: 11px 38px 11px 14px;
+            background: #302914;
+            border: 1px solid #776322;
             border-radius: 8px;
-            color: #f0d675;
-            font-size: 13px;
+            color: #e9d58b;
+            font-size: 12px;
             line-height: 1.5;
-            text-align: left;
             transition: opacity 0.25s ease, transform 0.25s ease;
-            z-index: 1000;
         }
 
         .notice strong {
             display: block;
-            margin-bottom: 3px;
             color: #ffdf70;
+            margin-bottom: 2px;
         }
 
         .notice-close {
             position: absolute;
-            top: 7px;
-            right: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 24px;
-            height: 24px;
-            padding: 0;
-            border: none;
+            top: 6px;
+            right: 7px;
+            width: 25px;
+            height: 25px;
+            display: grid;
+            place-items: center;
+            border: 0;
             border-radius: 5px;
             background: transparent;
-            color: #f0d675;
-            font-size: 21px;
-            line-height: 1;
+            color: #e9d58b;
+            font-size: 20px;
             cursor: pointer;
-            transition: background 0.2s, color 0.2s;
         }
 
         .notice-close:hover {
             background: #59471b;
-            color: #ffffff;
+            color: white;
         }
 
         .notice.dismissed {
             opacity: 0;
-            transform: translateY(-8px);
+            transform: translateY(-6px);
             pointer-events: none;
         }
 
-        /* Main Content */
+        /* Main card */
+        .container {
+            width: 100%;
+            max-width: 540px;
+            padding: 42px;
+            background: #111820;
+            border: 1px solid #30363d;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+        }
+
         .tag {
-            color: #8b949e;
-            font-size: 13px;
-            letter-spacing: 2px;
+            color: #58a6ff;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
             text-transform: uppercase;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         h1 {
-            font-size: clamp(32px, 7vw, 44px);
+            font-size: clamp(34px, 7vw, 46px);
+            letter-spacing: -1.8px;
             margin-bottom: 14px;
-            letter-spacing: -1.5px;
         }
 
         .description {
             color: #8b949e;
-            font-size: 16px;
-            line-height: 1.7;
-            margin-bottom: 36px;
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 32px;
         }
 
-        /* Contact Options */
+        /* Contact buttons */
         .contact-links {
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 12px;
         }
 
         .contact-link {
-            display: block;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
             padding: 17px 20px;
             border: 1px solid #30363d;
             border-radius: 10px;
             color: #e6edf3;
             text-decoration: none;
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 600;
-            transition: border-color 0.2s, background 0.2s;
+            transition: 0.2s ease;
         }
 
         .contact-link:hover {
+            background: #161f2b;
             border-color: #58a6ff;
-            background: #161b22;
+            transform: translateY(-2px);
         }
 
         .contact-link span {
-            display: block;
             color: #8b949e;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 400;
-            margin-top: 6px;
+            margin-top: 5px;
+        }
+
+        /* Support section */
+        .support-section {
+            margin-top: 34px;
+            padding-top: 26px;
+            border-top: 1px solid #30363d;
+        }
+
+        .support-title {
+            color: #8b949e;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+
+        .support-buttons {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .support-button {
+            min-height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 9px 13px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s ease;
+        }
+
+        .support-button:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+
+        .github-button {
+            background: #21262d;
+            border: 1px solid #484f58;
+            color: #e6edf3;
+        }
+
+        .coffee-button {
+            background: #bdb600;
+            border: 1px solid #d4cb00;
+            color: #111111;
         }
 
         footer {
-            margin-top: 48px;
+            margin-top: 30px;
             color: #484f58;
-            font-size: 13px;
+            font-size: 12px;
         }
 
-        /* GitHub Sponsors - Bottom Left */
-        .github-sponsor {
-            position: fixed;
-            bottom: 20px;
-            left: 20px;
-            z-index: 1000;
-            width: 114px;
-            height: 32px;
-            border: 0;
-            border-radius: 6px;
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid #58a6ff;
+            outline-offset: 4px;
         }
 
-        @media (max-width: 600px) {
+        /* Responsive layout */
+        @media (max-width: 650px) {
             body {
-                padding: 90px 20px 80px;
+                justify-content: flex-start;
+                padding: 125px 16px 40px;
             }
 
-            .notice {
-                position: relative;
-                top: auto;
-                right: auto;
-                margin: 0 auto 24px;
-                width: 100%;
-                max-width: 480px;
+            .top-bar {
+                top: 14px;
+                left: 14px;
+                right: 14px;
+                gap: 10px;
             }
 
             .back-link {
-                top: 12px;
-                left: 12px;
-                padding: 9px 12px;
-                font-size: 13px;
+                padding: 9px 11px;
+                font-size: 12px;
             }
 
-            .github-sponsor {
-                bottom: 12px;
-                left: 12px;
+            .notice {
+                max-width: 230px;
+                font-size: 11px;
+            }
+
+            .container {
+                padding: 32px 22px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .top-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .notice {
+                max-width: 100%;
+            }
+
+            body {
+                padding-top: 150px;
             }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .notice {
-                transition: none;
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
             }
         }
     </style>
@@ -234,26 +305,32 @@
 
 <body>
 
-    <!-- Back to Portfolio -->
-    <a class="back-link" href="https://sam3360.github.io/">
-        ← Back to Portfolio
-    </a>
+    <!-- Top navigation -->
+    <header class="top-bar">
 
-    <!-- Discontinued Chat Application Notice -->
-    <div class="notice" id="chat-notice" role="status">
-        <button
-            class="notice-close"
-            type="button"
-            aria-label="Dismiss notice"
-            onclick="dismissNotice()">
-            &times;
-        </button>
+        <a class="back-link" href="https://sam3360.github.io/">
+            ← Back to Portfolio
+        </a>
 
-        <strong>Notice</strong>
-        The old web chatting application has been discontinued.
-        You can still reach out using the contact options below!
-    </div>
+        <div class="notice" id="chat-notice" role="status">
 
+            <button
+                class="notice-close"
+                type="button"
+                aria-label="Dismiss notice"
+                onclick="dismissNotice()">
+                &times;
+            </button>
+
+            <strong>Notice</strong>
+            The old web chatting application has been discontinued.
+            You can still reach out using the contact options below!
+
+        </div>
+
+    </header>
+
+    <!-- Main contact card -->
     <main class="container">
 
         <p class="tag">Sam3360</p>
@@ -265,6 +342,7 @@
             Feel free to reach out through either of the options below.
         </p>
 
+        <!-- Contact options -->
         <div class="contact-links">
 
             <a class="contact-link" href="mailto:iforgot3360@gmail.com">
@@ -272,46 +350,51 @@
                 <span>iforgot3360@gmail.com</span>
             </a>
 
-            <a class="contact-link"
-               href="https://discord.com/users/1550835359037001738"
-               target="_blank"
-               rel="noopener noreferrer">
+            <a
+                class="contact-link"
+                href="https://discord.com/users/1550835359037001738"
+                target="_blank"
+                rel="noopener noreferrer">
                 Reach Out on Discord
                 <span>@samarthchugh_51817</span>
             </a>
 
         </div>
 
+        <!-- Support options -->
+        <section class="support-section">
+
+            <p class="support-title">SUPPORT MY WORK</p>
+
+            <div class="support-buttons">
+
+                <!-- GitHub Sponsors -->
+                <a
+                    class="support-button github-button"
+                    href="https://github.com/sponsors/Sam3360"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    ♥ GitHub Sponsors
+                </a>
+
+                <!-- Buy Me a Coffee -->
+                <a
+                    class="support-button coffee-button"
+                    href="https://buymeacoffee.com/sam3360"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    ☕ Buy me a coffee
+                </a>
+
+            </div>
+
+        </section>
+
         <footer>
             &copy; 2026 Sam3360
         </footer>
 
     </main>
-
-    <!-- GitHub Sponsors - Bottom Left -->
-    <iframe
-        class="github-sponsor"
-        src="https://github.com/sponsors/Sam3360/button"
-        title="Sponsor Sam3360"
-        height="32"
-        width="114"
-        loading="lazy">
-    </iframe>
-
-    <!-- Buy Me a Coffee - Redirect Button -->
-    <script
-        type="text/javascript"
-        src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js"
-        data-name="bmc-button"
-        data-slug="sam3360"
-        data-color="#bdb600"
-        data-emoji="☕"
-        data-font="Comic"
-        data-text="Buy me a coffee"
-        data-outline-color="#000000"
-        data-font-color="#000000"
-        data-coffee-color="#FFDD00">
-    </script>
 
     <!-- Buy Me a Chai - Floating Widget -->
     <script
@@ -323,7 +406,7 @@
         data-float="right">
     </script>
 
-    <!-- Dismiss Notice -->
+    <!-- Dismiss notice -->
     <script>
         function dismissNotice() {
             const notice = document.getElementById("chat-notice");
