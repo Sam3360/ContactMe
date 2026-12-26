@@ -1,4 +1,4 @@
-
+    
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -43,7 +43,34 @@
             margin-bottom: 14px;
             letter-spacing: -1.5px;
         }
+        .notice {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            max-width: 280px;
+            padding: 12px 16px;
+            background: #3d3215;
+            border: 1px solid #8b741f;
+            border-radius: 8px;
+            color: #f0d675;
+            font-size: 13px;
+            line-height: 1.5;
+            text-align: left;
+        }
 
+        .notice strong {
+            display: block;
+            margin-bottom: 3px;
+            color: #ffdf70;
+        }
+
+        @media (max-width: 600px) {
+            .notice {
+                position: static;
+                margin: 0 auto 24px;
+                width: 100%;
+            }
+        }
         .description {
             color: #8b949e;
             font-size: 16px;
@@ -90,6 +117,11 @@
     </style>
 </head>
 <body>
+    <div class="notice">
+        <strong>Notice</strong>
+        The old web chatting application has been discontinued.
+        You can still reach out using the contact options below!
+    </div>
     <main class="container">
         <p class="tag">Sam3360</p>
 
