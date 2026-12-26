@@ -1,11 +1,17 @@
-    
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0d1117">
+    <meta name="description" content="Get in touch with Sam3360. Reach out for questions, projects, collaborations, or technical discussions.">
+    <meta property="og:title" content="Contact Me | Sam3360">
+    <meta property="og:description" content="Have a question, an idea, or a project in mind? Let's connect.">
+    <meta property="og:type" content="website">
+
     <title>Contact Me | Sam3360</title>
+
     <style>
         * {
             margin: 0;
@@ -23,29 +29,13 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
             padding: 24px;
         }
-        .sponsor-button {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            z-index: 1000;
-            width: 114px;
-            height: 32px;
-            border: 0;
-            border-radius: 6px;
-        }
+
         .container {
             width: 100%;
             max-width: 480px;
             text-align: center;
         }
 
-        .tag {
-            color: #8b949e;
-            font-size: 13px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 20px;
-        }
         .back-link {
             display: inline-block;
             margin-bottom: 28px;
@@ -54,15 +44,17 @@
             font-size: 14px;
             transition: color 0.2s;
         }
-        
+
         .back-link:hover {
             color: #58a6ff;
         }
-        h1 {
-            font-size: clamp(32px, 7vw, 44px);
-            margin-bottom: 14px;
-            letter-spacing: -1.5px;
+
+        .back-link:focus-visible,
+        .contact-link:focus-visible {
+            outline: 2px solid #58a6ff;
+            outline-offset: 4px;
         }
+
         .notice {
             position: fixed;
             top: 20px;
@@ -84,13 +76,20 @@
             color: #ffdf70;
         }
 
-        @media (max-width: 600px) {
-            .notice {
-                position: static;
-                margin: 0 auto 24px;
-                width: 100%;
-            }
+        .tag {
+            color: #8b949e;
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
         }
+
+        h1 {
+            font-size: clamp(32px, 7vw, 44px);
+            margin-bottom: 14px;
+            letter-spacing: -1.5px;
+        }
+
         .description {
             color: #8b949e;
             font-size: 16px;
@@ -134,18 +133,54 @@
             color: #484f58;
             font-size: 13px;
         }
+
+        .github-sponsor {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 1000;
+            width: 114px;
+            height: 32px;
+            border: 0;
+            border-radius: 6px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 24px 20px 80px;
+            }
+
+            .notice {
+                position: static;
+                margin: 0 auto 24px;
+                width: 100%;
+                max-width: 480px;
+            }
+
+            .github-sponsor {
+                bottom: 12px;
+                left: 12px;
+            }
+        }
     </style>
 </head>
+
 <body>
+
+    <!-- Discontinued chat application notice -->
     <div class="notice">
         <strong>Notice</strong>
         The old web chatting application has been discontinued.
         You can still reach out using the contact options below!
     </div>
+
     <main class="container">
+
+        <!-- Back to portfolio -->
         <a class="back-link" href="https://sam3360.github.io/">
             ← Back to Portfolio
         </a>
+
         <p class="tag">Sam3360</p>
 
         <h1>Let's connect.</h1>
@@ -156,30 +191,52 @@
         </p>
 
         <div class="contact-links">
+
             <a class="contact-link" href="mailto:iforgot3360@gmail.com">
                 Email Me
                 <span>iforgot3360@gmail.com</span>
             </a>
 
             <a class="contact-link"
-                href="https://discord.com/users/1550835359037001738"
-                target="_blank"
-                rel="noopener noreferrer">
+               href="https://discord.com/users/1550835359037001738"
+               target="_blank"
+               rel="noopener noreferrer">
                 Reach Out on Discord
                 <span>@samarthchugh_51817</span>
             </a>
 
+        </div>
+
         <footer>
             &copy; 2026 Sam3360
         </footer>
+
     </main>
+
+    <!-- GitHub Sponsors - Bottom Left -->
     <iframe
-        class="sponsor-button"
+        class="github-sponsor"
         src="https://github.com/sponsors/Sam3360/button"
         title="Sponsor Sam3360"
         height="32"
         width="114"
-        style="border: 0; border-radius: 6px;">
+        loading="lazy">
     </iframe>
+
+    <!-- Buy Me a Coffee - Bottom Right -->
+    <script
+        data-name="BMC-Widget"
+        data-cfasync="false"
+        src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js"
+        data-id="sam3360"
+        data-description="Support me on Buy me a coffee!"
+        data-message=""
+        data-color="#26B0A1"
+        data-position="Right"
+        data-x_margin="18"
+        data-y_margin="18">
+    </script>
+
 </body>
 </html>
+```
