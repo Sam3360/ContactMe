@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0d1117">
+
     <meta name="description" content="Get in touch with Sam3360. Reach out for questions, projects, collaborations, or technical discussions.">
     <meta property="og:title" content="Contact Me | Sam3360">
     <meta property="og:description" content="Have a question, an idea, or a project in mind? Let's connect.">
@@ -35,7 +37,7 @@
             text-align: center;
         }
 
-        /* Back to Portfolio Button */
+        /* Back to Portfolio */
         .back-link {
             position: fixed;
             top: 20px;
@@ -62,7 +64,8 @@
         }
 
         .back-link:focus-visible,
-        .contact-link:focus-visible {
+        .contact-link:focus-visible,
+        .notice-close:focus-visible {
             outline: 2px solid #58a6ff;
             outline-offset: 4px;
         }
@@ -73,7 +76,7 @@
             top: 20px;
             right: 20px;
             max-width: 280px;
-            padding: 12px 16px;
+            padding: 12px 38px 12px 16px;
             background: #3d3215;
             border: 1px solid #8b741f;
             border-radius: 8px;
@@ -81,12 +84,45 @@
             font-size: 13px;
             line-height: 1.5;
             text-align: left;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            z-index: 1000;
         }
 
         .notice strong {
             display: block;
             margin-bottom: 3px;
             color: #ffdf70;
+        }
+
+        .notice-close {
+            position: absolute;
+            top: 7px;
+            right: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            padding: 0;
+            border: none;
+            border-radius: 5px;
+            background: transparent;
+            color: #f0d675;
+            font-size: 21px;
+            line-height: 1;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .notice-close:hover {
+            background: #59471b;
+            color: #ffffff;
+        }
+
+        .notice.dismissed {
+            opacity: 0;
+            transform: translateY(-8px);
+            pointer-events: none;
         }
 
         /* Main Content */
@@ -161,14 +197,15 @@
             border-radius: 6px;
         }
 
-        /* Mobile Responsiveness */
         @media (max-width: 600px) {
             body {
                 padding: 90px 20px 80px;
             }
 
             .notice {
-                position: static;
+                position: relative;
+                top: auto;
+                right: auto;
                 margin: 0 auto 24px;
                 width: 100%;
                 max-width: 480px;
@@ -186,6 +223,12 @@
                 left: 12px;
             }
         }
+
+        @media (prefers-reduced-motion: reduce) {
+            .notice {
+                transition: none;
+            }
+        }
     </style>
 </head>
 
@@ -197,7 +240,15 @@
     </a>
 
     <!-- Discontinued Chat Application Notice -->
-    <div class="notice">
+    <div class="notice" id="chat-notice" role="status">
+        <button
+            class="notice-close"
+            type="button"
+            aria-label="Dismiss notice"
+            onclick="dismissNotice()">
+            &times;
+        </button>
+
         <strong>Notice</strong>
         The old web chatting application has been discontinued.
         You can still reach out using the contact options below!
@@ -247,18 +298,44 @@
         loading="lazy">
     </iframe>
 
-    <!-- Buy Me a Coffee - Bottom Right -->
+    <!-- Buy Me a Coffee - Redirect Button -->
     <script
-        data-name="BMC-Widget"
-        data-cfasync="false"
-        src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js"
-        data-id="sam3360"
-        data-description="Support me on Buy me a coffee!"
-        data-message=""
-        data-color="#26B0A1"
-        data-position="Right"
-        data-x_margin="18"
-        data-y_margin="18">
+        type="text/javascript"
+        src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js"
+        data-name="bmc-button"
+        data-slug="sam3360"
+        data-color="#bdb600"
+        data-emoji="☕"
+        data-font="Comic"
+        data-text="Buy me a coffee"
+        data-outline-color="#000000"
+        data-font-color="#000000"
+        data-coffee-color="#FFDD00">
+    </script>
+
+    <!-- Buy Me a Chai - Floating Widget -->
+    <script
+        src="https://buymeatea.in/embed.js"
+        data-user="sam3360"
+        data-style="night"
+        data-size="md"
+        data-label="Buy Samarth a chai"
+        data-float="right">
+    </script>
+
+    <!-- Dismiss Notice -->
+    <script>
+        function dismissNotice() {
+            const notice = document.getElementById("chat-notice");
+
+            if (!notice) return;
+
+            notice.classList.add("dismissed");
+
+            setTimeout(() => {
+                notice.remove();
+            }, 250);
+        }
     </script>
 
 </body>
