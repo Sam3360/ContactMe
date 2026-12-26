@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -235,6 +236,25 @@
             color: #111111;
         }
 
+        /* Kulhad button image */
+        .kulhad-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s ease;
+        }
+
+        .kulhad-button:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+
+        .kulhad-button img {
+            display: block;
+            height: 44px;
+            max-width: 100%;
+        }
+
         footer {
             margin-top: 30px;
             color: #484f58;
@@ -385,13 +405,25 @@
                     ☕ Buy me a coffee
                 </a>
 
-                <!-- Buy Me a Chai - Tapri Style -->
+                <!-- Buy Me a Chai -->
                 <script
                     src="https://buymeatea.in/embed.js"
                     data-user="sam3360"
                     data-style="tapri"
                     data-size="md">
                 </script>
+
+                <!-- Buy Me a Kulhad -->
+                <a
+                    class="kulhad-button"
+                    href="https://kulhad.co/sam3360"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    <img
+                        src="https://kulhad.co/api/button.png?text=Buy%20me%20a%20kulhad&amp;color=%238E3414"
+                        alt="Buy me a kulhad"
+                        height="44">
+                </a>
 
             </div>
 
